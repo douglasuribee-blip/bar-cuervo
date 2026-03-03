@@ -11,7 +11,7 @@
     <style>
         :root {
             --dorado: #C5A059;
-            --glass: rgba(10, 10, 10, 0.8);
+            --glass: rgba(0, 0, 0, 0.6); /* Ajustado para que siempre se vea */
         }
 
         * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -20,20 +20,17 @@
             height: 100%;
             width: 100%;
             font-family: 'Montserrat', sans-serif;
-            /* IMAGEN DE FONDO FIJA */
-            background: url('fondo.jpg') no-repeat center center fixed;
+            background: #000 url('fondo.jpg') no-repeat center center fixed;
             background-size: cover;
             display: flex;
             justify-content: center;
             align-items: center;
-            overflow: hidden;
         }
 
-        /* Capa oscura para resaltar el dorado */
         .overlay {
             position: fixed;
             top: 0; left: 0; width: 100%; height: 100%;
-            background: rgba(0, 0, 0, 0.5);
+            background: rgba(0, 0, 0, 0.4);
             z-index: 1;
         }
 
@@ -44,70 +41,60 @@
             backdrop-filter: blur(15px);
             -webkit-backdrop-filter: blur(15px);
             border: 1px solid rgba(255, 255, 255, 0.1);
-            border-radius: 30px;
-            padding: 50px 30px;
+            border-radius: 25px;
+            padding: 40px 25px;
             text-align: center;
             position: relative;
-            z-index: 10;
-            box-shadow: 0 25px 50px rgba(0,0,0,0.6);
+            z-index: 10; /* Asegura que esté por encima del overlay */
+            box-shadow: 0 20px 50px rgba(0,0,0,0.5);
         }
 
         .brand-name {
             font-family: 'Playfair Display', serif;
             color: var(--dorado);
-            font-size: 3rem;
-            margin-bottom: 5px;
-        }
-
-        .brand-tag {
-            font-size: 0.6rem;
-            color: #fff;
-            letter-spacing: 5px;
-            text-transform: uppercase;
-            margin-bottom: 40px;
-            opacity: 0.7;
+            font-size: 2.5rem;
+            margin-bottom: 30px;
         }
 
         .input-group {
-            margin-bottom: 20px;
+            margin-bottom: 15px;
             position: relative;
         }
 
         .input-group i {
             position: absolute;
-            left: 15px;
-            top: 50%;
+            left: 15px; top: 50%;
             transform: translateY(-50%);
             color: var(--dorado);
         }
 
-        input {
+        select, input {
             width: 100%;
-            padding: 18px 15px 18px 45px;
-            background: rgba(255, 255, 255, 0.05);
+            padding: 15px 15px 15px 45px;
+            background: rgba(255, 255, 255, 0.1);
             border: 1px solid rgba(255, 255, 255, 0.1);
-            border-radius: 15px;
+            border-radius: 12px;
             color: white;
             font-size: 1rem;
             outline: none;
         }
 
+        select option { background: #111; }
+
         .btn-enter {
             width: 100%;
-            padding: 18px;
+            padding: 16px;
             background: var(--dorado);
             border: none;
-            border-radius: 15px;
+            border-radius: 12px;
             color: #000;
             font-weight: 700;
-            font-size: 1.1rem;
             text-transform: uppercase;
-            letter-spacing: 1px;
             cursor: pointer;
-            transition: 0.3s;
+            margin-top: 10px;
         }
 
-        .btn-enter:active { transform: scale(0.96); }
+        #error { color: #ff4d4d; font-size: 0.8rem; margin-top: 10px; display: none; }
     </style>
 </head>
 <body>
@@ -116,22 +103,40 @@
 
     <div class="login-card">
         <h1 class="brand-name">Cuervo</h1>
-        <p class="brand-tag">Administración</p>
 
-        <form id="loginForm">
-            <div class="input-group">
-                <i class="fas fa-user"></i>
-                <input type="text" placeholder="Usuario" required>
-            </div>
-            <div class="input-group">
-                <i class="fas fa-lock"></i>
-                <input type="password" placeholder="Contraseña" required>
-            </div>
-            <button type="button" class="btn-enter" onclick="window.location.href='dashboard.html'">
-                Ingresar
-            </button>
-        </form>
+        <div class="input-group">
+            <i class="fas fa-user"></i>
+            <select id="user">
+                <option value="Ray">Ray</option>
+                <option value="Alex">Alex</option>
+                <option value="Mary">Mary</option>
+            </select>
+        </div>
+
+        <div class="input-group">
+            <i class="fas fa-lock"></i>
+            <input type="password" id="pass" placeholder="Contraseña">
+        </div>
+
+        <button class="btn-enter" onclick="check()">INGRESAR</button>
+        <p id="error">Contraseña incorrecta</p>
     </div>
 
+    <script>
+        function check() {
+            const user = document.getElementById('user').value;
+            const pass = document.getElementById('pass').value;
+            const error = document.getElementById('error');
+
+            if (user === "Ray" && pass === "cuervorey") {
+                window.location.href = 'dashboard.html';
+            } else if ((user === "Alex" || user === "Mary") && pass === "cuervo") {
+                window.location.href = 'dashboard.html';
+            } else {
+                error.style.display = 'block';
+                setTimeout(() => error.style.display = 'none', 2000);
+            }
+        }
+    </script>
 </body>
 </html>
